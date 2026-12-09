@@ -1,3 +1,4 @@
+
 import joblib
 import pandas as pd
 from fastapi import FastAPI
@@ -36,7 +37,7 @@ class StudentData(BaseModel):
 
 
 
-# Describe what we send back
+# Describe what we send back #target variable
 class PredictionResponse(BaseModel):
     predicted_mental_health_score:float
     #6.777777 -> float
