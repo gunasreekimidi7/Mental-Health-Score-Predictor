@@ -6,7 +6,6 @@
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");
   const resetBtn = document.getElementById("reset-btn");
-  const errorRetryBtn = document.getElementById("error-retry-btn");
 
   const stateIdle = document.getElementById("state-idle");
   const stateLoading = document.getElementById("state-loading");
@@ -16,31 +15,27 @@
   const scoreNumberEl = document.getElementById("score-number");
   const scoreBandEl = document.getElementById("score-band");
   const scoreContextEl = document.getElementById("score-context");
-  const gaugeFill = document.getElementById("gauge-fill");
+  const orbitProgress = document.getElementById("orbit-progress");
+  const orbitMeter = document.querySelector(".orbit-result");
   const errorLabelEl = document.getElementById("error-label");
   const errorCopyEl = document.getElementById("error-copy");
 
-  const GAUGE_ARC_LENGTH = 314; // approx pi * r(100)
+  const ORBIT_CIRCUMFERENCE = 2 * Math.PI * 73;
 
   // ---------------------------------------------------------
-  // Draw tick marks on both gauges (0..10, every 2 units)
+  // Add ten orbital markers around the meter.
   // ---------------------------------------------------------
   function drawTicks() {
-    document.querySelectorAll(".gauge-ticks").forEach((g) => {
+    document.querySelectorAll(".orbit-ticks").forEach((g) => {
       g.innerHTML = "";
-      const cx = 120, cy = 140, rOuter = 100, rInner = 90;
-      for (let i = 0; i <= 10; i += 2) {
-        const angle = Math.PI - (i / 10) * Math.PI; // 180deg -> 0deg
-        const x1 = cx + rOuter * Math.cos(angle);
-        const y1 = cy - rOuter * Math.sin(angle);
-        const x2 = cx + rInner * Math.cos(angle);
-        const y2 = cy - rInner * Math.sin(angle);
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", x1.toFixed(1));
-        line.setAttribute("y1", y1.toFixed(1));
-        line.setAttribute("x2", x2.toFixed(1));
-        line.setAttribute("y2", y2.toFixed(1));
-        g.appendChild(line);
+      for (let i = 0; i < 10; i++) {
+        const angle = (i / 10) * Math.PI * 2;
+        const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        marker.setAttribute("cx", (100 + 84 * Math.sin(angle)).toFixed(1));
+        marker.setAttribute("cy", (100 - 84 * Math.cos(angle)).toFixed(1));
+        marker.setAttribute("r", i % 2 === 0 ? "2.2" : "1.4");
+        marker.setAttribute("class", "orbit-marker");
+        g.appendChild(marker);
       }
     });
   }
@@ -189,12 +184,12 @@
     scoreContextEl.textContent = context;
 
     // reset then animate the arc fill on next frame
-    gaugeFill.style.transition = "none";
-    gaugeFill.style.strokeDashoffset = String(GAUGE_ARC_LENGTH);
+    orbitProgress.style.transition = "none";
+    orbitProgress.style.strokeDashoffset = String(ORBIT_CIRCUMFERENCE);
     requestAnimationFrame(() => {
-      gaugeFill.style.transition = "";
-      const offset = GAUGE_ARC_LENGTH * (1 - clamped / 10);
-      gaugeFill.style.strokeDashoffset = String(offset);
+      orbitProgress.style.transition = "";
+      orbitProgress.style.strokeDashoffset = String(ORBIT_CIRCUMFERENCE * (1 - clamped / 10));
+      orbitMeter.setAttribute("aria-label", `Wellbeing score: ${clamped.toFixed(1)} out of 10`);
     });
 
     showState("result");
@@ -298,7 +293,4 @@
     showState("idle");
   });
 
-  errorRetryBtn.addEventListener("click", () => {
-    showState("idle");
-  });
 })();

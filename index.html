@@ -3,21 +3,32 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mental Health Signal — Student Wellness Analytics</title>
+<title>Wellbeing Atlas | Student Wellness Signal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
-</head>S
+</head>
 <body>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="header-inner">
-    <span class="eyebrow">Student Wellness Analytics</span>
-    <h1 class="title">Mental Health <em>Signal</em></h1>
-    <p class="subtitle">A quick read on how habits, screen time, and stress are trending — modeled from your daily rhythm, not a diagnosis.</p>
+    <div class="masthead">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-copy"><strong>WELLBEING ATLAS</strong><span>Student health / Digital life</span></div>
+      <span class="edition">FIELD NOTE / 01</span>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">A student wellness snapshot</span>
+      <h1 class="title">Your daily rhythm,<br><em>in perspective.</em></h1>
+      <p class="subtitle">Explore how sleep, movement, study, and screen habits relate to a modeled wellbeing score. A moment for reflection, not a diagnosis.</p>
+    </div>
+    <div class="hero-globe" aria-hidden="true">
+      <svg viewBox="0 0 260 260" role="presentation"><circle cx="130" cy="130" r="112"/><ellipse cx="130" cy="130" rx="52" ry="112"/><ellipse cx="130" cy="130" rx="95" ry="112"/><path d="M20 130h220M34 82h192M34 178h192"/><path class="globe-route" d="M36 154c32-67 73-84 114-43s56 38 75-8"/><circle class="globe-point" cx="150" cy="111" r="6"/></svg>
+      <span>WELLBEING<br>IS A SHARED<br>LANDSCAPE</span>
+    </div>
   </div>
 </header>
 
@@ -28,7 +39,7 @@
     <form id="predict-form" novalidate>
 
       <fieldset class="group">
-        <legend><span class="legend-index">01</span> Profile</legend>
+        <legend><span class="legend-index">01</span> About you</legend>
         <div class="grid grid-3">
           <div class="field">
             <label for="age">Age</label>
@@ -66,7 +77,7 @@
       </fieldset>
 
       <fieldset class="group">
-        <legend><span class="legend-index">02</span> Academic &amp; Digital Habits</legend>
+        <legend><span class="legend-index">02</span> Study &amp; digital life</legend>
         <div class="grid grid-2">
           <div class="field">
             <label for="academic_level">Academic level</label>
@@ -125,7 +136,7 @@
       </fieldset>
 
       <fieldset class="group">
-        <legend><span class="legend-index">03</span> Lifestyle &amp; Stress</legend>
+        <legend><span class="legend-index">03</span> Everyday wellbeing</legend>
         <div class="grid grid-3">
           <div class="field">
             <label for="study_hours">Study hours / day</label>
@@ -167,7 +178,7 @@
 
       <div class="form-footer">
         <button type="submit" class="submit-btn" id="submit-btn">
-          <span class="btn-label">Read my signal</span>
+          <span class="btn-label">Explore my snapshot</span>
           <span class="btn-spinner" aria-hidden="true"></span>
         </button>
       </div>
@@ -178,13 +189,15 @@
   <aside class="panel result-panel" aria-live="polite">
     <div class="result-inner" id="result-inner">
 
+      <div class="result-kicker"><span class="live-dot"></span> YOUR WELLBEING SNAPSHOT</div>
       <div class="state state-idle" id="state-idle">
-        <svg class="gauge gauge-idle" viewBox="0 0 240 160" aria-hidden="true">
-          <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
-          <g class="gauge-ticks"></g>
-        </svg>
-        <p class="idle-label">Your score will appear here</p>
-        <p class="idle-copy">Fill in the form and submit to generate a predicted mental health score from 0–10.</p>
+        <div class="orbit-meter orbit-idle" aria-hidden="true">
+          <svg class="orbit-svg" viewBox="0 0 200 200"><circle class="orbit-halo" cx="100" cy="100" r="88"/><circle class="orbit-track" cx="100" cy="100" r="73"/><circle class="orbit-progress" cx="100" cy="100" r="73"/><g class="orbit-ticks"></g><circle class="orbit-satellite" cx="100" cy="27" r="5"/></svg>
+          <div class="orbit-center"><span class="orbit-symbol">✳</span><span class="orbit-center-label">YOUR<br>RHYTHM</span></div>
+        </div>
+        <p class="idle-label">A wider view starts here.</p>
+        <p class="idle-copy">Complete your snapshot to see a model-estimated score from 0-10.</p>
+        <div class="result-rule"><span>01</span><i></i><span>10</span></div>
       </div>
 
       <div class="state state-loading" id="state-loading" hidden>
@@ -194,33 +207,16 @@
       </div>
 
       <div class="state state-result" id="state-result" hidden>
-        <svg class="gauge gauge-result" viewBox="0 0 240 160" aria-hidden="true">
-          <defs>
-            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#D9534F"/>
-              <stop offset="45%" stop-color="#E3B341"/>
-              <stop offset="100%" stop-color="#4C9A78"/>
-            </linearGradient>
-          </defs>
-          <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
-          <path class="gauge-fill" id="gauge-fill" d="M 30 140 A 100 100 0 0 1 210 140" />
-          <g class="gauge-ticks"></g>
-          <circle class="gauge-needle-hub" cx="120" cy="140" r="5" />
-        </svg>
-        <div class="score-readout">
-          <span class="score-number" id="score-number">0.0</span>
-          <span class="score-max">/10</span>
+        <div class="orbit-meter orbit-result" role="img" aria-label="Wellbeing score meter">
+          <svg class="orbit-svg" viewBox="0 0 200 200" aria-hidden="true"><circle class="orbit-halo" cx="100" cy="100" r="88"/><circle class="orbit-track" cx="100" cy="100" r="73"/><circle class="orbit-progress" id="orbit-progress" cx="100" cy="100" r="73"/><g class="orbit-ticks"></g><circle class="orbit-satellite" cx="100" cy="27" r="5"/></svg>
+          <div class="orbit-center"><div class="score-readout"><span class="score-number" id="score-number">0.0</span><span class="score-max">/10</span></div><span class="orbit-center-label">WELLBEING<br>INDEX</span></div>
         </div>
         <p class="score-band" id="score-band">—</p>
         <p class="score-context" id="score-context"></p>
         <button type="button" class="reset-btn" id="reset-btn">Run another read</button>
       </div>
 
-      <div class="state state-error" id="state-error" hidden>
-        <div class="error-icon" aria-hidden="true">!</div>
-        <p class="error-copy" id="error-copy"></p>
-        <button type="button" class="reset-btn" id="error-retry-btn">Try again</button>
-      </div>
+      
 
     </div>
   </aside>
@@ -228,7 +224,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Built for informational purposes only — this is not a clinical assessment. If you're struggling, please talk to someone you trust.</p>
+  <p>Independent student wellness project. Not affiliated with or endorsed by WHO. Model estimates are informational, not clinical advice. If you?re struggling, reach out to someone you trust or a qualified professional.</p>
 </footer>
 
 <script src="script.js"></script>
